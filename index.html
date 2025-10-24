@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rubic</title>
+    <style>
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            perspective: 800px;
+        }
+        .cube {
+            width: 300px;
+            height: 300px;
+            position: absolute;
+            transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg);
+            top: 50%;
+            left: 50%;
+            animation: motion 12s infinite alternate;
+            transform-style: preserve-3d;
+        }
+        .cube:hover {
+            animation-play-state: paused
+        }
+        @keyframes motion {
+            25% {
+                transform: translate(-50%, -50%) rotateY(360deg) rotateX(0deg)
+            }
+            50% {
+                transform: translate(-50%, -50%) rotateY(360deg) rotateX(360deg)
+            }
+            75% {
+                transform: translate(-50%, -50%) rotateY(0deg) rotateX(360deg)
+            }
+            100% {
+                transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg)
+            }
+        }
+        .cube div {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            text-transform: capitalize;
+        }
+        .front {
+            transform: translateZ(152px);
+        }
+        .back {
+            transform: translateZ(-152px) rotateY(180deg)
+        }
+        .right {
+            transform-origin: right center;
+            transform: translateX(2px) translateZ(-150px) rotateY(90deg);
+        }
+        .left {
+            transform-origin: left center;
+            transform: translateX(-2px) translateZ(-150px) rotateY(-90deg);
+        }
+        .top {
+            transform-origin: center top;
+            transform: translateY(-2px) translateZ(-150px) rotateX(90deg)
+        }
+        .bottom {
+            transform-origin: center bottom;
+            transform: translateY(2px) translateZ(-150px) rotateX(-90deg)
+        }
+    </style>
+</head>
+<body style="margin: 0px;">
+    <div class="container">
+        <div class="cube">
+            <div class="front" style="background-color: rgba(224, 11, 11, 0.9)">front</div>
+            <div class="back" style="background-color: rgb(23, 136, 23, 0.9)">back</div>
+            <div class="left" style="background-color: rgb(47, 47, 196, 0.9)">left</div>
+            <div class="right" style="background-color: rgb(32, 31, 31, 0.9)">right</div>
+            <div class="top" style="background-color: rgb(221, 221, 61, 0.9)">top</div>
+            <div class="bottom" style="background-color: rgb(243, 172, 41, 0.9)">bottom</div>
+        </div>
+    </div>
+</body>
+</html>
